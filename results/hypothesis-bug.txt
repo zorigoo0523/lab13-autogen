@@ -46,4 +46,4 @@ tests_hypothesis/test_properties.py:101: Failed
 `git apply .hypothesis/patches/2026-12-15--9592015d.patch` to add failing test cases to your code.
 =========================== short test summary info ============================
 FAILED tests_hypothesis/test_properties.py::test_total_score_any_field_out_of_range_raises
-========================= 1 failed, 10 passed in 1.51s =========================
+========================= 1 failed, 10 passed in 1.45s =========================
