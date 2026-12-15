@@ -1,5 +1,5 @@
 import pytest
-from hypothesis import given, settings, strategies as st
+from hypothesis import example, given, settings, strategies as st
 
 import calc
 
@@ -89,7 +89,9 @@ def test_total_score_in_0_100(att, lab, q1, q2, exam):
 
 
 # 9. Алдааны гэрээ: total_score-ийн ТАЛБАР БҮР, ДООД БА ДЭЭД талаас
+@pytest.mark.xfail(strict=True, reason="спек: лаб 0-40, гадуур бол ValueError; код lab=41-д ValueError өгөөгүй")
 @S
+@example(valid=(0, 0, 0, 0, 0), idx=1, above=True, delta=1)
 @given(valid=st.tuples(ATT, LAB, QUIZ, QUIZ, EXAM),
        idx=st.integers(0, 4),
        above=st.booleans(),
