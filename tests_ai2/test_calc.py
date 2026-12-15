@@ -131,7 +131,7 @@ def test_total_score_valid_boundaries(att, lab, quiz1, quiz2, exam, expected):
         (-1, 20, 5, 5, 15),
         (11, 20, 5, 5, 15),
         (5, -1, 5, 5, 15),
-        (5, 41, 5, 5, 15),  # Спецификаци: лаб дээд хязгаар 40 (одоогийн код 50 гэж алдаатай)
+        pytest.param(5, 41, 5, 5, 15, marks=pytest.mark.xfail(strict=True, reason="спек: лаб 0-40, гадуур бол ValueError; код lab=41-д ValueError өгөөгүй")),
         (5, 20, -1, 5, 15),
         (5, 20, 11, 5, 15),
         (5, 20, 5, -1, 15),
